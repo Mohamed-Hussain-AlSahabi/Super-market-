@@ -1,0 +1,144 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// ===== Class Product =====
+class Product {
+public:
+    string name;
+    float price;
+    int qty;
+
+    void setData() {
+        cout << "Enter name: ";
+        cin >> name;
+        cout << "Enter price: ";
+        cin >> price;
+        cout << "Enter quantity: ";
+        cin >> qty;
+    }
+
+    void showData() {
+        cout << name << " | Price: " << price << " | Qty: " << qty << endl;
+    }
+};
+
+// ===== Supermarket Class =====
+class Supermarket {
+private:
+    Product products[100];
+    int countProducts = 0;
+
+public:
+    void addProduct() {
+        cout << "\n=== Add Product ===\n";
+        products[countProducts].setData();
+        countProducts++;
+        cout << "Product added successfully!\n\n";
+    }
+
+    void showProducts() {
+        cout << "\n=== All Products ===\n";
+        if (countProducts == 0) {
+            cout << "No products available.\n\n";
+            return;
+        }
+        for (int i = 0; i < countProducts; i++) {
+            cout << i + 1 << ") ";
+            products[i].showData();
+        }
+        cout << endl;
+    }
+
+    void searchProduct() {
+        cout << "\n=== Search Product ===\n";
+        string name;
+        cout << "Enter name: ";
+        cin >> name;
+
+        for (int i = 0; i < countProducts; i++) {
+            if (products[i].name == name) {
+                cout << "FOUND: ";
+                products[i].showData();
+                return;
+            }
+        }
+        cout << "Product not found!\n\n";
+    }
+
+    void deleteProduct() {
+        cout << "\n=== Delete Product ===\n";
+        string name;
+        cout << "Enter product name: ";
+        cin >> name;
+
+        for (int i = 0; i < countProducts; i++) {
+            if (products[i].name == name) {
+                for (int j = i; j < countProducts - 1; j++) {
+                    products[j] = products[j + 1];
+                }
+                countProducts--;
+                cout << "Product deleted!\n\n";
+                return;
+            }
+        }
+        cout << "Product not found!\n\n";
+    }
+
+    void buyProduct() {
+        cout << "\n=== Buy Product ===\n";
+        string name;
+        cout << "Enter product name: ";
+        cin >> name;
+
+        for (int i = 0; i < countProducts; i++) {
+            if (products[i].name == name) {
+                int q;
+                cout << "Enter quantity: ";
+                cin >> q;
+
+                if (q > products[i].qty) {
+                    cout << "Not enough quantity!\n\n";
+                    return;
+                }
+
+                float total = q * products[i].price;
+                products[i].qty -= q;
+
+                cout << "Total bill = " << total << " EGP\n\n";
+                return;
+            }
+        }
+        cout << "Product not found!\n\n";
+    }
+};
+
+// ===== Main =====
+int main() {
+    Supermarket market;
+    int choice;
+
+    while (true) {
+        cout << "====== Supermarket System ======\n";
+        cout << "1) Add Product\n";
+        cout << "2) Show Products\n";
+        cout << "3) Search Product\n";
+        cout << "4) Delete Product\n";
+        cout << "5) Buy\n";
+        cout << "6) Exit\n";
+        cout << "Choose: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: market.addProduct(); break;
+            case 2: market.showProducts(); break;
+            case 3: market.searchProduct(); break;
+            case 4: market.deleteProduct(); break;
+            case 5: market.buyProduct(); break;
+            case 6: cout << "Exiting..."; return 0;
+            default: cout << "Invalid choice!\n\n"; break;
+        }
+    }
+
+    return 0;
+}
